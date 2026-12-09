@@ -1,0 +1,10 @@
+rules_version = '2';
+// Simple open rules for a small roommate site: anyone with the link can read and write
+// these collections, and nothing else. Don't store anything private here.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{collection}/{id} {
+      allow read, write: if collection in ['profiles', 'classes', 'events', 'messages', 'abroad', 'buildings'];
+    }
+  }
+}
