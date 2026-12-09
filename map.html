@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus map · Goller Girls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="day-toolbar">
+      <a class="btn icon" id="prev-day" aria-label="Previous day">◀</a>
+      <div>
+        <h2 id="map-title"></h2>
+        <div class="day-notes" id="map-notes"></div>
+      </div>
+      <a class="btn icon" id="next-day" aria-label="Next day">▶</a>
+      <div class="spacer"></div>
+      <a class="btn ghost" id="back-day">☀️ Back to day</a>
+    </div>
+    <div class="map-layout">
+      <section class="window">
+        <div class="window-bar"><span></span><span></span><span></span><b>gonzaga campus</b></div>
+        <div class="window-body flush">
+          <div id="map"></div>
+          <p id="move-hint" class="move-hint" hidden>Click the map where <b id="move-name"></b> really is. <button class="btn small ghost" id="move-cancel" type="button">Cancel</button></p>
+        </div>
+      </section>
+      <section class="window">
+        <div class="window-bar"><span></span><span></span><span></span><b>who's in which building</b></div>
+        <div class="window-body">
+          <ul class="building-list" id="building-list"></ul>
+          <p class="hint">Pins are approximate. If one is off, click "Move pin" and then click the right spot on the map. It saves for everyone.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="js/map.js"></script>
+</body>
+</html>

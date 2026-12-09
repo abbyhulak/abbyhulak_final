@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day view · Goller Girls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="day-toolbar">
+      <a class="btn icon" id="prev-day" aria-label="Previous day">◀</a>
+      <div>
+        <h2 id="day-title"></h2>
+        <div id="day-notes" class="day-notes"></div>
+      </div>
+      <a class="btn icon" id="next-day" aria-label="Next day">▶</a>
+      <div class="spacer"></div>
+      <a class="btn ghost" id="back-month">📅 Back to month</a>
+      <a class="btn" id="map-link">🗺️ Campus map for this day</a>
+    </div>
+
+    <div class="day-layout">
+      <section class="window">
+        <div class="window-bar"><span></span><span></span><span></span><b>who's where</b></div>
+        <div class="window-body">
+          <div id="shared-today"></div>
+          <div class="people-grid" id="people"></div>
+        </div>
+      </section>
+
+      <section class="window">
+        <div class="window-bar"><span></span><span></span><span></span><b>goller girls blog</b></div>
+        <div class="window-body">
+          <form id="msg-form" class="msg-form">
+            <label>To
+              <select name="to" id="msg-to"></select>
+            </label>
+            <textarea name="text" maxlength="500" required placeholder="Leave a little note: a reminder, a pep talk, a 'who took my charger'..."></textarea>
+            <div class="row end"><button class="btn" type="submit">Post 💌</button></div>
+          </form>
+          <ul class="messages" id="messages"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/day.js"></script>
+</body>
+</html>

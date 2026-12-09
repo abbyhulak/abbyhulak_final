@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where in the world are the Goller Girls?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="window calendar-window">
+      <div class="window-bar"><span></span><span></span><span></span><b>calendar</b></div>
+      <div class="window-body">
+        <div class="cal-toolbar">
+          <button class="btn icon" id="prev" type="button" aria-label="Previous month">◀</button>
+          <h2 id="month-title"></h2>
+          <button class="btn icon" id="next" type="button" aria-label="Next month">▶</button>
+          <button class="btn ghost" id="today" type="button">Today</button>
+          <div class="spacer"></div>
+          <button class="btn" data-open-tab="classes" type="button">🎒 My classes</button>
+          <button class="btn" data-open-tab="personal" type="button">✈️ My plans</button>
+          <button class="btn" data-open-tab="shared" type="button">🎉 Group events</button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="cal-grid" id="cal-grid" role="grid"></div>
+        <p class="hint">Darker squares are Gonzaga breaks. Little dots mean that roommate has class that day. Click any day to see who's where.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editor" class="window wide">
+    <div class="window-bar"><span></span><span></span><span></span><b>my stuff</b><button class="bar-close" type="button" data-close aria-label="Close">✕</button></div>
+    <div class="window-body">
+      <div class="tabs">
+        <button type="button" data-tab="classes">🎒 Weekly classes</button>
+        <button type="button" data-tab="personal">✈️ My plans</button>
+        <button type="button" data-tab="shared">🎉 Group events</button>
+      </div>
+
+      <section data-panel="classes">
+        <p class="hint">Enter each class once. It repeats every week from Jan 11 to May 7 and skips Gonzaga breaks automatically.</p>
+        <form id="class-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Class <input name="name" required placeholder="e.g. BUSN 283"></label>
+          <label>Building <input name="building" list="building-list" placeholder="e.g. Jepson Center"></label>
+          <label>Starts <input name="start" type="time" required></label>
+          <label>Ends <input name="end" type="time" required></label>
+          <fieldset class="days">
+            <legend>Days</legend>
+            <label><input type="checkbox" name="days" value="1"> M</label>
+            <label><input type="checkbox" name="days" value="2"> T</label>
+            <label><input type="checkbox" name="days" value="3"> W</label>
+            <label><input type="checkbox" name="days" value="4"> Th</label>
+            <label><input type="checkbox" name="days" value="5"> F</label>
+          </fieldset>
+          <div class="row end full">
+            <button type="reset" class="btn ghost">Clear</button>
+            <button type="submit" class="btn">Save class</button>
+          </div>
+        </form>
+        <ul class="item-list" id="class-list"></ul>
+      </section>
+
+      <section data-panel="personal">
+        <p class="hint">Just for you: trips, work shifts, going home for the weekend.</p>
+        <form id="personal-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>What <input name="title" required placeholder="e.g. Cabo trip!"></label>
+          <label>Type <select name="type" id="personal-type"></select></label>
+          <label>From <input name="start" type="date" required></label>
+          <label>To <input name="end" type="date"></label>
+          <label>Time <input name="time" type="time"></label>
+          <label>Where <input name="location" placeholder="optional"></label>
+          <label class="full">Notes <input name="notes" placeholder="optional"></label>
+          <div class="row end full">
+            <button type="reset" class="btn ghost">Clear</button>
+            <button type="submit" class="btn">Save plan</button>
+          </div>
+        </form>
+        <ul class="item-list" id="personal-list"></ul>
+      </section>
+
+      <section data-panel="shared">
+        <p class="hint">Events that involve more than one Goller Girl. Anyone can add or edit these.</p>
+        <form id="shared-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>What <input name="title" required placeholder="e.g. Zags vs. Saint Mary's"></label>
+          <label>Kind <select name="category" id="shared-category"></select></label>
+          <label>From <input name="start" type="date" required></label>
+          <label>To <input name="end" type="date"></label>
+          <label>Time <input name="time" type="time"></label>
+          <label>Where <input name="location" placeholder="e.g. McCarthey Athletic Center"></label>
+          <fieldset class="who full">
+            <legend>Who's going?</legend>
+            <div id="shared-who"></div>
+          </fieldset>
+          <label class="full">Notes <input name="notes" placeholder="optional"></label>
+          <div class="row end full">
+            <button type="reset" class="btn ghost">Clear</button>
+            <button type="submit" class="btn">Save event</button>
+          </div>
+        </form>
+        <ul class="item-list" id="shared-list"></ul>
+      </section>
+    </div>
+  </dialog>
+  <datalist id="building-list"></datalist>
+
+  <script type="module" src="js/calendar.js"></script>
+</body>
+</html>

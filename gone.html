@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goller Girls Gone :(</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="window">
+      <div class="window-bar"><span></span><span></span><span></span><b>goller-girls-gone.exe</b></div>
+      <div class="window-body">
+        <h2 class="page-title">Goller Girls Gone :(</h2>
+        <p class="hint">Studying abroad? Flip your card to "abroad", pick your time zone, and everyone can see what time it is where you are before they FaceTime you at 3am.</p>
+        <div class="home-clock" id="home-clock"></div>
+        <div class="gone-grid" id="gone-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="gone-editor" class="window">
+    <div class="window-bar"><span></span><span></span><span></span><b>i'm abroad!</b><button class="bar-close" type="button" data-close aria-label="Close">✕</button></div>
+    <form class="window-body form-grid" id="gone-form">
+      <label class="full switch"><input type="checkbox" name="abroad"> I'm abroad</label>
+      <label class="full">Where are you? <input name="place" placeholder="e.g. Florence, Italy"></label>
+      <label class="full">Time zone
+        <input name="timeZone" list="tz-list" placeholder="Start typing a city, e.g. Europe/Rome">
+      </label>
+      <datalist id="tz-list"></datalist>
+      <p class="hint full" id="tz-preview"></p>
+      <div class="row end full">
+        <button class="btn ghost" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/gone.js"></script>
+</body>
+</html>
