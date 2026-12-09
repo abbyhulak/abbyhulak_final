@@ -8,12 +8,13 @@
 // While apiKey still says PASTE..., the site runs in "this device only" mode and
 // saves everything in the browser's localStorage instead.
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
+  apiKey: "AIzaSyA3di26sDLcip0rJtdFMxZfhTUhM3rMVnE",
+  authDomain: "gollergirls-896cb.firebaseapp.com",
+  projectId: "gollergirls-896cb",
+  storageBucket: "gollergirls-896cb.firebasestorage.app",
+  messagingSenderId: "996248775797",
+  appId: "1:996248775797:web:a862817e9dbabdab679c3c",
+  measurementId: "G-6HRMZ6LY60",
 };
 
 // 2) THE GOLLER GIRLS
